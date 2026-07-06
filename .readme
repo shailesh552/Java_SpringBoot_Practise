@@ -1,0 +1,59 @@
+LearningSpringBoot
+==================
+
+A simple Spring Boot project built with Java 17 and Maven.
+
+Overview
+--------
+
+This project is a Spring Boot application in the `org.example` package.
+It includes:
+
+- Spring Web for REST controllers and embedded Tomcat
+- Spring Data JPA for database access
+- PostgreSQL JDBC driver for runtime database connectivity
+- JWT support via `jjwt` for token-based authentication
+- Unit and integration test support via Spring Boot Starter Test
+
+Key Packages
+------------
+
+- `org.example.controller` - REST controllers for authentication, employees, and departments
+- `org.example.entity` - JPA entity classes
+- `org.example.repository` - Spring Data repositories
+- `org.example.security` - JWT filter and utilities
+- `org.example.exception` - Global exception handling
+- `org.example.autoconfig` - custom auto-configuration and greeting service examples
+
+Build & Run
+-----------
+
+Use Maven from the project root:
+
+    mvn clean package
+    mvn spring-boot:run
+
+You can also run the packaged JAR after building:
+
+    java -jar target/LearningSpringBoot-1.0-SNAPSHOT.jar
+
+Configuration
+-------------
+
+Application configuration is stored in `src/main/resources/application.properties`.
+
+Dependencies
+------------
+
+The project uses:
+
+- `spring-boot-starter-web`
+- `spring-boot-starter-data-jpa`
+- `org.postgresql:postgresql`
+- `io.jsonwebtoken:jjwt-api`, `jjwt-impl`, and `jjwt-jackson`
+- `spring-boot-starter-test`
+
+Notes
+-----
+
+This project is intended as a learning sandbox for Spring Boot, REST APIs, JPA, and JWT-based security.
