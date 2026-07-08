@@ -18,9 +18,10 @@ import java.util.List;
 @Repository
 public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 
-    // 1. DERIVED QUERY: Spring sees "ByDepartmentId" and generates:
-    //    SELECT * FROM employee WHERE department_id = ?
-    List<Employee> findByDepartmentId(Long departmentId);
+    // 1. JPQL QUERY: Query by department.id (the foreign key)
+    //    The Employee entity has a "department" field (not "departmentId")
+    @Query("SELECT e FROM Employee e WHERE e.department.id = :departmentId")
+    List<Employee> findByDepartmentId(@Param("departmentId") Long departmentId);
 
     // 2. JPQL QUERY: Uses entity class name (Employee) and field name (salary), NOT SQL table/column names.
     //    Hibernate translates this to: SELECT * FROM employee WHERE salary >= ?
